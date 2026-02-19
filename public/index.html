@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Upskilling Days</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">Rapid Upskilling Days</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#batch-management" class="nav-link">Batch Management</a></li>
+                <li><a href="#selection" class="nav-link">Selection</a></li>
+                <li><a href="#history" class="nav-link">History</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#feedback" class="nav-link">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Welcome to Rapid Upskilling Days</h2>
+                    <p>Cross-collaboration platform for data team members to explore new technologies and use cases</p>
+                    <div class="current-batch">
+                        <div class="batch-info">
+                            <h3>Current Event</h3>
+                            <p id="current-batch-name">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3 id="total-participants">16</h3>
+                            <p>Participants</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <h3 id="total-usecases">10</h3>
+                            <p>Use Cases</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h3 id="completed-selections">0</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Batch Management Section -->
+        <section id="batch-management" class="section">
+            <div class="container">
+                <h2>Batch Management</h2>
+                <div class="batch-management-container">
+                    <div class="create-batch">
+                        <h3>Create New Event</h3>
+                        <form id="batch-form">
+                            <div class="form-group">
+                                <label for="batch-location">Location</label>
+                                <input type="text" id="batch-location" placeholder="e.g., Chennai, Bangalore" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="batch-edition">Edition</label>
+                                <input type="text" id="batch-edition" placeholder="e.g., 1st Edition, 2nd Edition" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="batch-start-date">Start Date</label>
+                                <input type="date" id="batch-start-date" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Event</button>
+                        </form>
+                    </div>
+                    
+                    <div class="batch-list">
+                        <h3>All Events</h3>
+                        <div id="batches-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selection Section -->
+        <section id="selection" class="section">
+            <div class="container">
+                <h2>Use Case Selection</h2>
+                <div class="selection-container">
+                    <div class="participant-selection">
+                        <h3>Select Participant</h3>
+                        <div class="form-group">
+                            <label for="location-filter">Filter by Location</label>
+                            <select id="location-filter" class="form-select">
+                                <option value="">All Locations</option>
+                            </select>
+                        </div>
+                        <select id="participant-select" class="form-select">
+                            <option value="">Choose a participant...</option>
+                        </select>
+                        <button id="select-usecase-btn" class="btn btn-primary" disabled>
+                            <i class="fas fa-random"></i> Select Random Use Case
+                        </button>
+                    </div>
+                    
+                    <div id="selection-result" class="selection-result" style="display: none;">
+                        <div class="result-card">
+                            <h3>🎉 Use Case Selected!</h3>
+                            <div class="result-details">
+                                <p><strong>Participant:</strong> <span id="selected-participant"></span></p>
+                                <p><strong>Designation:</strong> <span id="selected-designation"></span></p>
+                                <p><strong>Location:</strong> <span id="selected-location"></span></p>
+                                <p><strong>Use Case:</strong> <span id="selected-usecase"></span></p>
+                                <p><strong>Technology:</strong> <span id="selected-technology"></span></p>
+                                <p><strong>Description:</strong> <span id="selected-description"></span></p>
+                                <p><strong>Selected At:</strong> <span id="selected-time"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <div class="container">
+                <h2>Selection History</h2>
+                <div class="history-controls">
+                    <div class="batch-selector">
+                        <label for="history-batch-select">Select Event:</label>
+                        <select id="history-batch-select" class="form-select">
+                            <option value="">Current Event</option>
+                        </select>
+                    </div>
+                    <button id="export-excel-btn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-download"></i> Export to Excel
+                    </button>
+                </div>
+                <div class="history-container">
+                    <table id="history-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Participant</th>
+                                <th>Designation</th>
+                                <th>Location</th>
+                                <th>Use Case ID</th>
+                                <th>Use Case</th>
+                                <th>Technology</th>
+                                <th>Selected At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2>Event Gallery</h2>
+                <div class="gallery-upload">
+                    <input type="file" id="gallery-upload" accept="image/*" style="display: none;">
+                    <button id="upload-btn" class="btn btn-secondary">
+                        <i class="fas fa-upload"></i> Upload Image
+                    </button>
+                </div>
+                <div id="gallery-grid" class="gallery-grid"></div>
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback" class="section">
+            <div class="container">
+                <h2>Feedback & Testimonials</h2>
+                <div class="feedback-container">
+                    <div class="feedback-form">
+                        <h3>Submit Your Feedback</h3>
+                        <form id="feedback-form">
+                            <div class="form-group">
+                                <label for="feedback-name">Your Name</label>
+                                <input type="text" id="feedback-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="feedback-rating">Rating</label>
+                                <div class="rating-stars">
+                                    <span class="star" data-rating="1">⭐</span>
+                                    <span class="star" data-rating="2">⭐</span>
+                                    <span class="star" data-rating="3">⭐</span>
+                                    <span class="star" data-rating="4">⭐</span>
+                                    <span class="star" data-rating="5">⭐</span>
+                                </div>
+                                <input type="hidden" id="feedback-rating" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="feedback-comment">Comments</label>
+                                <textarea id="feedback-comment" rows="4" placeholder="Share your experience..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                        </form>
+                    </div>
+                    
+                    <div class="testimonials">
+                        <h3>Testimonials</h3>
+                        <div id="testimonials-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rapid Upskilling Days. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
